@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - تالتة ابتدائي رياضيات - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>تالتة ابتدائي · رياضيات · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "m3_exam_q01", "q": "٢ × ٧ = ١٤ و ٣ × ٧ = ٢١. الناتج زاد بكام؟", "o": ["٧", "٣", "١"], "a": 0, "lt": "خواص الضرب (الجزء الأول)", "p": 6}, {"id": "m3_exam_q02", "q": "٨ × ٧: قسّم ٨ لـ ٥ و ٣. كام ناتج ٨ × ٧؟", "o": ["٤٩", "٥٦", "٦٣"], "a": 1, "lt": "خواص الضرب (الجزء الثاني)", "p": 8}, {"id": "m3_exam_q03", "q": "اشترى عبد الله ٥ علب أقلام. في كل علبة ١٠ أقلام. كام قلم معاه؟", "o": ["٥٠٠", "١٥", "٥٠"], "a": 2, "lt": "الضرب في ١٠ وفي ٠ (الجزء الأول)", "p": 10}, {"id": "m3_exam_q04", "q": "٤ كور في منطقة الـ ٥ نقاط. كام نقطة؟", "o": ["٢٠", "٩", "٢٥"], "a": 0, "lt": "الضرب في ١٠ وفي ٠ (الجزء الثاني)", "p": 12}, {"id": "m3_exam_q05", "q": "٨ × □ = ٢٤. كام العدد في المربع؟", "o": ["٤", "٣", "٢"], "a": 1, "lt": "إيجاد العدد المجهول", "p": 14}, {"id": "m3_exam_q06", "q": "٦٠ دقيقة = ؟", "o": ["نص ساعة", "ساعتين", "ساعة واحدة"], "a": 2, "lt": "الزمن قبل وبعد (الجزء الثاني)", "p": 20}, {"id": "m3_exam_q07", "q": "دقيقة و ٥ ثواني = كام ثانية؟", "o": ["٦٥", "١٥", "٦٠٥"], "a": 0, "lt": "وحدات زمنية أقصر", "p": 24}, {"id": "m3_exam_q08", "q": "في ٢٠ ÷ ٤ = ٥، إيه اسم العدد ٤؟", "o": ["المقسوم", "المقسوم عليه", "خارج القسمة"], "a": 1, "lt": "القسمة", "p": 30}, {"id": "m3_exam_q09", "q": "٣٠ برتقالة على ٦ أشخاص. نصيب كل واحد؟", "o": ["٤", "٦", "٥"], "a": 2, "lt": "التوزيع والقسمة", "p": 32}, {"id": "m3_exam_q10", "q": "لما نسأل «كام ضعف» بنستخدم عملية...", "o": ["القسمة", "الجمع", "الطرح"], "a": 0, "lt": "القسمة للمقارنة", "p": 38}, {"id": "m3_exam_q11", "q": "نبدأ الجمع الرأسي من خانة...", "o": ["المئات", "الآحاد", "الآلاف"], "a": 1, "lt": "جمع أعداد من ٣ و٤ أرقام", "p": 42}, {"id": "m3_exam_q12", "q": "لو الرقم فوق أصغر من اللي تحت، نعمل إيه؟", "o": ["نجمع بدل ما نطرح", "نقلب الأرقام", "نستلف من الخانة اللي بعدها"], "a": 2, "lt": "الطرح (الجزء الأول)", "p": 44}, {"id": "m3_exam_q13", "q": "لما نستلف من صفر، الصفر بيبقى...", "o": ["٩", "١٠", "١"], "a": 0, "lt": "الطرح (الجزء الثاني)", "p": 46}, {"id": "m3_exam_q14", "q": "أنسب وحدة لقياس المسافة بين مدينتين؟", "o": ["المليمتر", "الكيلومتر", "السنتيمتر"], "a": 1, "lt": "وحدات الطول الأكبر", "p": 52}, {"id": "m3_exam_q15", "q": "المسافة ١٢٥٠ م وأقصر مسافة ٨٠٠ م. الفرق؟", "o": ["٥٥٠ م", "٤٤٠ م", "٤٥٠ م"], "a": 2, "lt": "المسافة وأقصر مسافة", "p": 54}, {"id": "m3_exam_q16", "q": "علامات العد: مجموعة كاملة فيها كام؟", "o": ["٥", "٤", "١٠"], "a": 0, "lt": "علامات العد والجداول", "p": 60}, {"id": "m3_exam_q17", "q": "عمود ٢٠ وعمود ٨. الفرق؟", "o": ["١٣", "١٢", "٢٨"], "a": 1, "lt": "قراءة الأعمدة البيانية", "p": 62}, {"id": "m3_exam_q18", "q": "اسم كل نوع بنكتبه...", "o": ["جوه العمود", "فوق الورقة", "تحت العمود"], "a": 2, "lt": "رسم الأعمدة البيانية", "p": 64}, {"id": "m3_exam_q19", "q": "في الجمع الذهني نبدأ بـ...", "o": ["العشرات", "الآحاد", "المئات"], "a": 0, "lt": "الحساب الذهني للجمع", "p": 74}, {"id": "m3_exam_q20", "q": "٨٥ − ٢٣ = ؟", "o": ["٧٢", "٦٢", "٦٨"], "a": 1, "lt": "الحساب الذهني للطرح", "p": 76}, {"id": "m3_exam_q21", "q": "٢٣ ÷ ٤ = ؟", "o": ["٦ والباقي ١", "٥ والباقي ٢", "٥ والباقي ٣"], "a": 2, "lt": "القسمة مع الباقي", "p": 80}, {"id": "m3_exam_q22", "q": "للتحقق نستخدم...", "o": ["الضرب والجمع", "الطرح بس", "القسمة بس"], "a": 0, "lt": "التحقق من الإجابة", "p": 82}, {"id": "m3_exam_q23", "q": "٣٣ ÷ ٦ = ؟", "o": ["٥ والباقي ٢", "٥ والباقي ٣", "٦ والباقي ١"], "a": 1, "lt": "القسمة مع الباقي: مسائل (٢)", "p": 86}, {"id": "m3_exam_q24", "q": "العدد ٨٦٥٠٠٠ بيتقري...", "o": ["٨٦ ألف", "٨٦٥", "٨٦٥ ألف"], "a": 2, "lt": "كيف نكتب الأعداد الكبيرة", "p": 90}, {"id": "m3_exam_q25", "q": "على خط الأعداد، الأعداد الأكبر ناحية...", "o": ["اليمين", "الشمال", "فوق"], "a": 0, "lt": "الأعداد الكبيرة وخط الأعداد", "p": 94}, {"id": "m3_exam_q26", "q": "العدد الأكبر هو اللي فيه...", "o": ["أرقام أقل", "أرقام أكتر", "صفر أكتر"], "a": 1, "lt": "مقارنة الأعداد الكبيرة", "p": 98}, {"id": "m3_exam_q27", "q": "٦ كراسات، الواحدة ٣٠ جنيه. الثمن الكلي؟", "o": ["١٨٠٠ جنيه", "١٨ جنيه", "١٨٠ جنيه"], "a": 2, "lt": "الضرب في العشرات والمئات", "p": 104}, {"id": "m3_exam_q28", "q": "نبدأ الضرب الرأسي من خانة...", "o": ["الآحاد", "العشرات", "المئات"], "a": 0, "lt": "عدد من رقمين × رقم واحد", "p": 106}, {"id": "m3_exam_q29", "q": "لما ناتج ضرب خانة يعدي ٩ بنعمل...", "o": ["نمسح الرقم", "ننقل للخانة اللي بعدها", "نبدأ من الأول"], "a": 1, "lt": "عدد من ٣ و٤ أرقام × رقم واحد", "p": 108}, {"id": "m3_exam_q30", "q": "ترتيب ضرب ٣ أعداد بيغيّر الناتج؟", "o": ["لأ", "أيوه"], "a": 0, "lt": "قواعد الضرب", "p": 110}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+</script>
+</body>
+</html>
