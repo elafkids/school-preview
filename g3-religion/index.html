@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - تالتة ابتدائي دين إسلامي - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#ff5d73">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color:#3a2a2a;font-size:18px;line-height:1.6}
+.top{background:#ff5d73;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #ff5d73;color:#c2253d;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.book{background:#ffd95a;border-radius:18px;padding:14px 16px;margin:10px 0}
+.book b{display:block;font-size:21px}
+.book span{font-size:16px}
+.bigplay{display:block;width:100%;border:0;border-radius:18px;background:#2bb673;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer}
+.bigplay.playing{background:#e8590c}
+.card{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.ch{display:block;width:100%;border:0;background:#fff;text-align:right;font-family:inherit;font-size:20px;font-weight:800;padding:14px 16px;color:#3a2a2a;cursor:pointer}
+.ch small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.lessons{padding:0 12px 12px;display:none}
+.card.open .lessons{display:block}
+.les{display:block;width:100%;border:0;border-radius:14px;background:#fff0f2;margin:8px 0 0;padding:12px 14px;text-align:right;font-family:inherit;font-size:18px;font-weight:700;color:#3a2a2a;cursor:pointer}
+.les small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.les.soon{background:#eee;color:#999;cursor:default}
+.mini{display:inline-block;border:0;border-radius:12px;background:#2bb673;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:8px 14px;margin:8px 0 0 8px;cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.back{border:0;background:#fff;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;padding:8px 14px;margin-bottom:8px;cursor:pointer;color:#c2253d}
+.q{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.q h3{margin:0 0 8px;font-size:19px}
+.opt{display:block;width:100%;border:2px solid #ffc2cb;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:12px;margin:8px 0;cursor:pointer;color:#3a2a2a}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.fb{min-height:24px;font-weight:700;margin-top:4px}
+.score{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:22px;font-weight:800;margin:14px 0;display:none}
+.foot{text-align:center;color:#8a6d6d;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>المدرسة 🎓</h1><p>تالتة ابتدائي · دين إسلامي · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+
+<div id="home" class="view on">
+ <div class="book"><b>📖 افتح كتابك معانا!</b><span>كتاب التربية الدينية الإسلامية، الصف التالت الابتدائي، الترم الأول. حطه قدامك وخلّي معاك قلم.</span></div>
+ <button class="bigplay" id="introBtn">▶ اسمع إيلاف: أهلاً بيك في المدرسة</button>
+ <div id="chapters"></div>
+</div>
+
+<div id="lesson" class="view">
+ <button class="back" id="backBtn">⬅ رجوع للدروس</button>
+ <div class="card" style="padding:14px"><h2 id="lt" style="margin:0 0 4px;font-size:22px"></h2>
+  <div class="book" style="margin:8px 0"><b>📖 افتح كتابك معانا</b><span id="lp"></span></div>
+  <button class="bigplay" id="lessonBtn">▶ اسمع الشرح</button></div>
+ <h2 style="font-size:20px;margin:14px 0 0">جاوب على الأسئلة</h2>
+ <div id="quiz"></div>
+ <div class="score" id="score"></div>
+</div>
+
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"unit": "الوحدة", "intro": "r3u1_opener", "chapters": [{"n": 1, "t": "الثقة بالله", "p": 8, "lessons": [{"id": "1-1", "t": "أركان الإيمان", "p": 8, "a": "r3u1_1-1"}, {"id": "1-2", "t": "سورة الغاشية", "p": 12, "a": "r3u1_1-2"}, {"id": "1-3", "t": "صلاة الجمعة", "p": 17, "a": "r3u1_1-3"}, {"id": "1-4", "t": "عام الحزن", "p": 19, "a": "r3u1_1-4"}, {"id": "1-5", "t": "نبي الله زكريا", "p": 22, "a": "r3u1_1-5"}, {"id": "1-6", "t": "الثقة بالله", "p": 25, "a": "r3u1_1-6"}, {"id": "1-7", "t": "مراجعة الوحدة الأولى", "p": 28, "a": "r3u1_1-7"}], "open": null, "wrap": "r3u1_wrap"}, {"n": 2, "t": "الإيمان والمحبة", "p": 31, "lessons": [{"id": "2-1", "t": "بين الإسلام والإيمان", "p": 31, "a": "r3u2_2-1"}, {"id": "2-2", "t": "سورة الأعلى", "p": 35, "a": "r3u2_2-2"}, {"id": "2-3", "t": "صلاة العيدين", "p": 39, "a": "r3u2_2-3"}, {"id": "2-4", "t": "رحلة النبي إلى الطائف", "p": 43, "a": "r3u2_2-4"}, {"id": "2-5", "t": "نبي الله عيسى", "p": 48, "a": "r3u2_2-5"}, {"id": "2-6", "t": "من صفات المؤمن: المحبة", "p": 52, "a": "r3u2_2-6"}, {"id": "2-7", "t": "مراجعة الوحدة الثانية", "p": 56, "a": "r3u2_2-7"}], "open": "r3u2_opener", "wrap": "r3u2_wrap"}, {"n": 3, "t": "الإيمان والصداقة", "p": 59, "lessons": [{"id": "3-1", "t": "الإيمان بالله", "p": 59, "a": "r3u3_3-1"}, {"id": "3-2", "t": "سورة الطارق", "p": 63, "a": "r3u3_3-2"}, {"id": "3-3", "t": "شروط صحة الصلاة", "p": 67, "a": "r3u3_3-3"}, {"id": "3-4", "t": "الإسراء والمعراج", "p": 72, "a": "r3u3_3-4"}, {"id": "3-5", "t": "أبو بكر الصديق", "p": 77, "a": "r3u3_3-5"}, {"id": "3-6", "t": "الصداقة", "p": 80, "a": "r3u3_3-6"}, {"id": "3-7", "t": "مراجعة الوحدة الثالثة", "p": 83, "a": "r3u3_3-7"}], "open": "r3u3_opener", "wrap": "r3u3_wrap"}], "quiz": {"1-1": [{"q": "كام ركن من أركان الإيمان؟", "options": ["ستة", "أربعة", "خمسة"], "answer": "ستة"}, {"q": "الملائكة مخلوقة من إيه؟", "options": ["نور", "طين", "نار"], "answer": "نور"}, {"q": "من أركان الإيمان:", "options": ["الصيام", "الإيمان بالكتب السماوية", "الحج"], "answer": "الإيمان بالكتب السماوية"}, {"q": "الإيمان باليوم الآخر معناه نصدق بـ:", "options": ["يوم القيامة", "يوم الجمعة", "يوم الإجازة"], "answer": "يوم القيامة"}, {"q": "مين اللي سأل النبي عن الإيمان في الحديث؟", "options": ["أبو بكر", "خالد", "جبريل عليه السلام"], "answer": "جبريل عليه السلام"}], "1-2": [{"q": "السورة بتكلمنا عن:", "options": ["الجمعة", "يوم القيامة وعظمة الله في الخلق", "الحج"], "answer": "يوم القيامة وعظمة الله في الخلق"}, {"q": "أول حاجة ربنا قال انظروا لها:", "options": ["البحر", "القمر", "الإبل"], "answer": "الإبل"}, {"q": "النبي في السورة دوره إنه:", "options": ["مذكّر", "محاسب", "حارس"], "answer": "مذكّر"}, {"q": "اللي بيحاسب الناس هو:", "options": ["الرسول", "الملائكة", "الله"], "answer": "الله"}, {"q": "التأمل في الكون بيخلينا:", "options": ["نعرف قدرة ربنا", "نخاف من الناس", "ننسى"], "answer": "نعرف قدرة ربنا"}], "1-3": [{"q": "بنصلي الجمعة كام ركعة؟", "options": ["تلاتة", "ركعتين", "أربعة"], "answer": "ركعتين"}, {"q": "لما نسمع أذان الجمعة بنعمل إيه؟", "options": ["نروح للمسجد", "نكمل لعب", "ننام"], "answer": "نروح للمسجد"}, {"q": "وقت الخطبة بنعمل إيه؟", "options": ["نتكلم", "نجري", "نسمع بهدوء"], "answer": "نسمع بهدوء"}, {"q": "من آداب الجمعة:", "options": ["نغني", "نتأخر", "نلبس نضيف ونتطيب"], "answer": "نلبس نضيف ونتطيب"}, {"q": "صلاة الجمعة بتقوي:", "options": ["النوم", "المحبة بين المسلمين", "الخصام"], "answer": "المحبة بين المسلمين"}], "1-4": [{"q": "اتسمّت السنة عام الحزن لأن:", "options": ["سافر النبي", "توفي أبو طالب وخديجة", "اتغير الجو"], "answer": "توفي أبو طالب وخديجة"}, {"q": "أبو طالب كان للنبي:", "options": ["أخوه", "عمه", "جده"], "answer": "عمه"}, {"q": "السيدة خديجة كانت للنبي:", "options": ["زوجته", "أخته", "خالته"], "answer": "زوجته"}, {"q": "النبي بعد الحزن عمل إيه؟", "options": ["سكت", "سافر", "صبر وكمل الدعوة"], "answer": "صبر وكمل الدعوة"}, {"q": "درسنا من القصة:", "options": ["نزعل دايماً", "نصبر وقت الحزن", "نيأس"], "answer": "نصبر وقت الحزن"}], "1-5": [{"q": "سيدنا زكريا دعا ربنا إنه يرزقه:", "options": ["ببيت", "بولد", "بفلوس"], "answer": "بولد"}, {"q": "اسم الولد:", "options": ["يوسف", "عيسى", "يحيى"], "answer": "يحيى"}, {"q": "زكريا كان بيرعى:", "options": ["السيدة مريم", "السيدة خديجة", "السيدة عائشة"], "answer": "السيدة مريم"}, {"q": "مريم لما سألها زكريا قالت إن الرزق:", "options": ["من الجيران", "من عند الله", "من السوق"], "answer": "من عند الله"}, {"q": "درسنا من القصة:", "options": ["الدعاء مش مهم", "ربنا بيستجيب للدعاء", "نيأس بسرعة"], "answer": "ربنا بيستجيب للدعاء"}], "1-6": [{"q": "الثقة بالله معناها:", "options": ["نترك الشغل", "نأخد بالأسباب ونتوكل على الله", "نخاف"], "answer": "نأخد بالأسباب ونتوكل على الله"}, {"q": "الراجل ترك الناقة من غير:", "options": ["ما يربطها", "ما يسقيها", "ما يأكلها"], "answer": "ما يربطها"}, {"q": "النبي قال للراجل:", "options": ["بيعها", "اتركها", "اعقلها وتوكل"], "answer": "اعقلها وتوكل"}, {"q": "اللي بيثق في ربنا بيحس:", "options": ["بالخوف", "بالطمأنينة", "بالغضب"], "answer": "بالطمأنينة"}, {"q": "قبل الامتحان إحنا:", "options": ["نذاكر ونتوكل على الله", "نغش", "ننام ونتوكل"], "answer": "نذاكر ونتوكل على الله"}], "1-7": [{"q": "كام ركن للإيمان؟", "options": ["سبعة", "ستة", "خمسة"], "answer": "ستة"}, {"q": "بنصلي الجمعة:", "options": ["أربع ركعات", "ركعتين", "تلات ركعات"], "answer": "ركعتين"}, {"q": "اللي اتحزن عليه النبي في عام الحزن:", "options": ["أبو طالب وخديجة", "زكريا ويحيى", "أبو بكر وعمر"], "answer": "أبو طالب وخديجة"}, {"q": "زكريا رزقه ربنا:", "options": ["عيسى", "إسماعيل", "يحيى"], "answer": "يحيى"}, {"q": "المؤمن بيثق في ربنا و:", "options": ["بيتكاسل", "بياخد بالأسباب", "بيسيب الشغل"], "answer": "بياخد بالأسباب"}], "2-1": [{"q": "أركان الإسلام:", "options": ["خمسة", "ستة", "أربعة"], "answer": "خمسة"}, {"q": "أركان الإيمان:", "options": ["سبعة", "ستة", "خمسة"], "answer": "ستة"}, {"q": "من أركان الإسلام:", "options": ["الإيمان بالقدر", "الإيمان بالملائكة", "الصلاة"], "answer": "الصلاة"}, {"q": "الإيمان مكانه:", "options": ["المدرسة", "القلب", "اليد"], "answer": "القلب"}, {"q": "الإسلام والإيمان:", "options": ["بيكمّلوا بعض", "مختلفين تماماً", "مفيش علاقة"], "answer": "بيكمّلوا بعض"}], "2-2": [{"q": "كلمة سبّح معناها:", "options": ["اضحك", "نزّه الله عن النقص", "اجرِ"], "answer": "نزّه الله عن النقص"}, {"q": "سوّى معناها:", "options": ["كسر", "أتقن خلقه", "نسي"], "answer": "أتقن خلقه"}, {"q": "المرعى هو:", "options": ["السماء", "النبات اللي بتاكله الحيوانات", "القمر"], "answer": "النبات اللي بتاكله الحيوانات"}, {"q": "السورة دي:", "options": ["مدنية", "مكية", "مش بتتقال"], "answer": "مكية"}, {"q": "الآخرة:", "options": ["فانية", "خير وأبقى", "مش مهمة"], "answer": "خير وأبقى"}], "2-3": [{"q": "بنصلي العيد كام ركعة؟", "options": ["أربعة", "ركعتين", "تلاتة"], "answer": "ركعتين"}, {"q": "عيد الفطر في:", "options": ["أول شوال", "أول رمضان", "عاشر ذي الحجة"], "answer": "أول شوال"}, {"q": "عيد الأضحى في:", "options": ["العاشر من ذي الحجة", "نص شعبان", "أول شوال"], "answer": "العاشر من ذي الحجة"}, {"q": "صلاة العيد فيها:", "options": ["تكبيرات زيادة", "أذان", "سجود طويل"], "answer": "تكبيرات زيادة"}, {"q": "الخطبة بتبقى:", "options": ["بعد الصلاة", "من غير خطبة", "قبل الصلاة"], "answer": "بعد الصلاة"}], "2-4": [{"q": "النبي راح الطائف عشان:", "options": ["يشتري", "يدعو أهلها للإسلام", "يتفرج"], "answer": "يدعو أهلها للإسلام"}, {"q": "أهل الطائف:", "options": ["رحبوا بيه", "ساعدوه", "رفضوه وأذوه"], "answer": "رفضوه وأذوه"}, {"q": "ملك الجبال عرض إنه:", "options": ["يسافر", "يطبق الجبلين عليهم", "يديهم فلوس"], "answer": "يطبق الجبلين عليهم"}, {"q": "النبي رد:", "options": ["أرجو أن يخرج الله من أصلابهم من يعبده", "اتركني", "أيوه طبق"], "answer": "أرجو أن يخرج الله من أصلابهم من يعبده"}, {"q": "الدرس من القصة:", "options": ["الغضب", "الانتقام", "الرحمة والعفو"], "answer": "الرحمة والعفو"}], "2-5": [{"q": "أم سيدنا عيسى:", "options": ["السيدة مريم", "السيدة خديجة", "السيدة آسية"], "answer": "السيدة مريم"}, {"q": "تكلم عيسى وهو:", "options": ["في المدرسة", "في المهد", "في الجبل"], "answer": "في المهد"}, {"q": "الكتاب اللي أنزله الله عليه:", "options": ["التوراة", "القرآن", "الإنجيل"], "answer": "الإنجيل"}, {"q": "من معجزاته:", "options": ["الطيران بجناح", "السفر في الزمن", "إحياء الموتى بإذن الله"], "answer": "إحياء الموتى بإذن الله"}, {"q": "المعجزات كانت:", "options": ["سحر", "من عيسى لوحده", "بإذن الله"], "answer": "بإذن الله"}], "2-6": [{"q": "المؤمن بيحب:", "options": ["الفلوس بس", "الله ورسوله والناس", "نفسه بس"], "answer": "الله ورسوله والناس"}, {"q": "المحبة بتظهر في:", "options": ["الأفعال والتعامل الحسن", "الكلام بس", "الشكل"], "answer": "الأفعال والتعامل الحسن"}, {"q": "النبي قال:", "options": ["حب قريبك بس", "كل واحد لنفسه", "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"], "answer": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"}, {"q": "نحب النبي لأنه:", "options": ["مشهور", "غني", "جاء بالهدى"], "answer": "جاء بالهدى"}, {"q": "المحبة بتجمع:", "options": ["الخصام", "الغضب", "المجتمع"], "answer": "المجتمع"}], "2-7": [{"q": "أركان الإسلام:", "options": ["تلاتة", "ستة", "خمسة"], "answer": "خمسة"}, {"q": "صلاة العيد:", "options": ["أربع ركعات", "ركعة", "ركعتين"], "answer": "ركعتين"}, {"q": "النبي عفا عن:", "options": ["بس أبو بكر", "أهل الطائف", "محدش"], "answer": "أهل الطائف"}, {"q": "عيسى نبي أنزل الله عليه:", "options": ["الزبور", "الإنجيل", "القرآن"], "answer": "الإنجيل"}, {"q": "المؤمن بيحب لأخيه:", "options": ["اللي يعجبه بس", "ما يحب لنفسه", "ما يكرهه"], "answer": "ما يحب لنفسه"}], "3-1": [{"q": "أول أركان الإيمان:", "options": ["الإيمان بالقدر", "الإيمان بالكتب", "الإيمان بالله"], "answer": "الإيمان بالله"}, {"q": "الله هو:", "options": ["واحد من الملائكة", "الخالق والرازق", "نبي"], "answer": "الخالق والرازق"}, {"q": "من دلايل قدرة الله:", "options": ["الأموال", "اللعب", "الشمس والقمر والنجوم"], "answer": "الشمس والقمر والنجوم"}, {"q": "المؤمن بالله:", "options": ["يطيعه ويشكره", "يتجاهله", "ينسى"], "answer": "يطيعه ويشكره"}, {"q": "الإيمان بالله هو:", "options": ["غير مهم", "شيء إضافي", "أساس الدين"], "answer": "أساس الدين"}], "3-2": [{"q": "الطارق هو:", "options": ["القمر", "النجم الذي يضيء ليلاً", "الشمس"], "answer": "النجم الذي يضيء ليلاً"}, {"q": "نزلت سورة الطارق في:", "options": ["الطائف", "مكة", "المدينة"], "answer": "مكة"}, {"q": "كل نفس عليها:", "options": ["شاهد بس", "حافظ", "محامي"], "answer": "حافظ"}, {"q": "السورة بتحثنا نفكر في:", "options": ["خلق الإنسان وقدرة الله", "الأكل", "اللعب"], "answer": "خلق الإنسان وقدرة الله"}, {"q": "ربنا بيراقبنا:", "options": ["مفيش", "أحياناً", "دايماً"], "answer": "دايماً"}], "3-3": [{"q": "كام شرط لصحة الصلاة؟", "options": ["اتنين", "خمسة", "تلاتة"], "answer": "خمسة"}, {"q": "النية مكانها:", "options": ["القلب", "اللسان", "اليد"], "answer": "القلب"}, {"q": "الطهارة تشمل:", "options": ["الثوب بس", "الجسم والثوب والمكان", "الجسم بس"], "answer": "الجسم والثوب والمكان"}, {"q": "استقبال القبلة معناه:", "options": ["نقف في أي اتجاه", "نجلس", "نتجه للكعبة"], "answer": "نتجه للكعبة"}, {"q": "عورة الرجل:", "options": ["الوجه", "من السرة للركبة", "الجسم كله"], "answer": "من السرة للركبة"}], "3-4": [{"q": "الإسراء كان من:", "options": ["مكة للمدينة", "المدينة للشام", "المسجد الحرام للمسجد الأقصى"], "answer": "المسجد الحرام للمسجد الأقصى"}, {"q": "اللي صحب النبي:", "options": ["جبريل عليه السلام", "أبو بكر", "عمر"], "answer": "جبريل عليه السلام"}, {"q": "في الرحلة النبي صلى إماماً بـ:", "options": ["الصحابة", "الملائكة", "الأنبياء"], "answer": "الأنبياء"}, {"q": "اللي فُرض في الرحلة:", "options": ["الصلاة", "الصيام", "الحج"], "answer": "الصلاة"}, {"q": "من دروس الرحلة:", "options": ["النوم", "بعد العسر يسراً", "الكسل"], "answer": "بعد العسر يسراً"}], "3-5": [{"q": "لقب أبو بكر:", "options": ["الفاروق", "الصديق", "ذو النورين"], "answer": "الصديق"}, {"q": "أبو بكر كان أول:", "options": ["من أسلم من الرجال", "من فتح مكة", "من هاجر"], "answer": "من أسلم من الرجال"}, {"q": "اختبأ النبي وأبو بكر في غار:", "options": ["حراء", "ثور", "أحد"], "answer": "ثور"}, {"q": "بعد النبي أصبح:", "options": ["أول خليفة", "وزير", "قائد"], "answer": "أول خليفة"}, {"q": "دُفن أبو بكر:", "options": ["في الطائف", "في مكة", "بجوار النبي"], "answer": "بجوار النبي"}], "3-6": [{"q": "الصديق الصالح:", "options": ["يكذب", "يسخر", "يعين على الخير"], "answer": "يعين على الخير"}, {"q": "الصداقة بتقوم على:", "options": ["الفلوس", "الصدق والأمانة والوفاء", "الشهرة"], "answer": "الصدق والأمانة والوفاء"}, {"q": "النبي قال: الرجل على دين:", "options": ["عدوه", "جاره", "خليله"], "answer": "خليله"}, {"q": "معنى خليله:", "options": ["جاره", "صاحبه", "معلمه"], "answer": "صاحبه"}, {"q": "نختار أصدقاءنا:", "options": ["بالصدفة", "بسرعة", "بعناية"], "answer": "بعناية"}], "3-7": [{"q": "شروط الصلاة:", "options": ["أربعة", "اتنين", "خمسة"], "answer": "خمسة"}, {"q": "الصدّيق هو:", "options": ["عمر", "أبو بكر", "علي"], "answer": "أبو بكر"}, {"q": "رحلة الإسراء فُرضت فيها:", "options": ["الزكاة", "الحج", "الصلاة"], "answer": "الصلاة"}, {"q": "الصديق الصالح:", "options": ["يعين على الخير", "يضر", "ينسى"], "answer": "يعين على الخير"}, {"q": "الطارق هو:", "options": ["نار", "جبل", "نجم يضيء"], "answer": "نجم يضيء"}]}, "introLabel": "▶ اسمع إيلاف: افتتاحية الدين"};
+var au=document.getElementById('au'),cur=null;
+function $(i){return document.getElementById(i)}
+function play(btn,file,idle){
+  if(cur===btn&&!au.paused){au.pause();btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle;return}
+  if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}
+  cur=btn;btn.setAttribute('data-idle',idle);au.src='audio/'+file+'.mp3';au.play();
+  btn.className+=' playing';btn.firstChild.nodeValue='⏸ وقّف';
+  au.onended=function(){btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle};
+}
+function stopAudio(){au.pause();if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}cur=null}
+$('introBtn').onclick=function(){play(this,DATA.intro||'00_intro',DATA.introLabel||'▶ اسمع إيلاف: أهلاً بيك في المدرسة')};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+(function build(){
+  var box=$('chapters');
+  DATA.chapters.forEach(function(c,i){
+    var card=el('div','card'+(i===0?' open':''));
+    var h=el('button','ch',(DATA.unit||'الفصل')+' '+ad(c.n)+': '+c.t);h.appendChild(el('small','','صفحة '+ad(c.p)+(c.lessons.length?' - '+ad(c.lessons.length)+' دروس':' - قريباً')));
+    h.onclick=function(){card.className=card.className.indexOf(' open')>-1?'card':'card open'};
+    card.appendChild(h);var ls=el('div','lessons');
+    if(c.open){var ob=el('button','mini','▶ مقدمة الفصل');ob.onclick=function(){play(ob,c.open,'▶ مقدمة الفصل')};ls.appendChild(ob)}
+    c.lessons.forEach(function(l){var b=el('button','les',l.id+'  '+l.t);b.appendChild(el('small','','افتح كتابك على صفحة '+ad(l.p)));b.onclick=function(){openLesson(l)};ls.appendChild(b)});
+    if(!c.lessons.length){ls.appendChild(el('div','les soon','الدروس جاية قريب'))}
+    if(c.wrap){var wb=el('button','mini','▶ ملخص الفصل');wb.onclick=function(){play(wb,c.wrap,'▶ ملخص الفصل')};ls.appendChild(wb)}
+    card.appendChild(ls);box.appendChild(card);
+  });
+})();
+function openLesson(l){
+  stopAudio();$('home').className='view';$('lesson').className='view on';window.scrollTo(0,0);
+  $('lt').firstChild&&($('lt').innerHTML='');$('lt').appendChild(document.createTextNode('الدرس '+l.id+': '+l.t));
+  $('lp').innerHTML='';$('lp').appendChild(document.createTextNode('على صفحة '+ad(l.p)+' في الكتاب'));
+  var lb=$('lessonBtn');lb.className='bigplay';lb.firstChild.nodeValue='▶ اسمع الشرح';lb.onclick=function(){play(lb,l.a,'▶ اسمع الشرح')};
+  var qs=DATA.quiz[l.id]||[],qb=$('quiz'),score=$('score'),right=0,done=0;qb.innerHTML='';score.style.display='none';
+  qs.forEach(function(q,qi){
+    var d=el('div','q');d.appendChild(el('h3','',ad(qi+1)+') '+q.q));var fb=el('div','fb','');var answered=false;
+    var opts=q.options.slice(),rot=qi%3;while(rot--){opts.push(opts.shift())}
+    opts.forEach(function(o){var b=el('button','opt',o);b.onclick=function(){
+      if(answered)return;
+      if(o===q.answer){answered=true;b.className='opt good';fb.appendChild(document.createTextNode('برافو! إجابة صح 🎉'));right++;done++;fin()}
+      else{b.className='opt bad';fb.innerHTML='';fb.appendChild(document.createTextNode('قربت! جرّب تاني'+(q.hint?' (تلميح: '+q.hint+')':'')))}
+    };d.appendChild(b)});
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  function fin(){if(done===qs.length){score.style.display='block';score.innerHTML='';score.appendChild(document.createTextNode('خلّصت الأسئلة! 🌟'))}}
+}
+(function(){var h=location.hash.replace('#','');DATA.chapters.forEach(function(c){c.lessons.forEach(function(l){if(l.id===h)openLesson(l)})})})();
+$('backBtn').onclick=function(){stopAudio();$('lesson').className='view';$('home').className='view on'};
+</script>
+</body>
+</html>
